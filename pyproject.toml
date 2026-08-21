@@ -46,7 +46,7 @@ dev = [
 packages = ["src/cueproof"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=cueproof --cov-report=term-missing --cov-fail-under=90"
+addopts = "--basetemp=.pytest-tmp --cov=cueproof --cov-report=term-missing --cov-fail-under=90"
 testpaths = ["tests"]
 
 [tool.ruff]
