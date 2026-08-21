@@ -78,3 +78,41 @@ class ShowPlan:
     handlers: tuple[Handler, ...]
     items: tuple[Item, ...]
     transitions: tuple[Transition, ...]
+
+
+@dataclass(frozen=True)
+class ScheduledTask:
+    transition_id: str
+    task_id: str
+    action: str
+    item_id: str
+    handler_id: str
+    source: str
+    destination: str
+    start_seconds: float
+    approach_seconds: float
+    move_seconds: float
+    work_seconds: float
+    finish_seconds: float
+
+
+@dataclass(frozen=True)
+class TransitionProof:
+    id: str
+    name: str
+    window_seconds: float
+    finish_seconds: float
+    tasks: tuple[ScheduledTask, ...]
+
+
+@dataclass(frozen=True)
+class Proof:
+    schema_version: int
+    title: str
+    transitions: tuple[TransitionProof, ...]
+    final_item_locations: dict[str, str]
+    final_handler_locations: dict[str, str]
+
+    @property
+    def task_count(self) -> int:
+        return sum(len(transition.tasks) for transition in self.transitions)
