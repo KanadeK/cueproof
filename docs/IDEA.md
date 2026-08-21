@@ -8,9 +8,10 @@ tries it under blackout and time pressure?
 ## Recommended direction
 
 CueProof compiles an ordered show plan into a scheduled movement proof. Each task names one item,
-one handler, a source, a destination, a work duration, and optional dependencies. The compiler
-carries item and handler locations forward, includes walking time from a venue route graph, and
-checks every transition deadline. A feasible plan becomes a master run sheet, per-handler sheets,
+one handler, a source, a destination, a handling duration, and optional dependencies. The compiler
+carries item and handler locations forward, includes both approach and carrying time from a venue
+route graph, and checks every transition deadline. A feasible plan becomes a master run sheet,
+per-handler sheets,
 a preset list, proof JSON, and an SVG timeline. An infeasible plan exits non-zero at the first real
 contradiction and explains the smallest input change that can resolve it.
 
@@ -31,7 +32,7 @@ retyping the master sheet.
 ## MVP scope
 
 - YAML input with locations, walking routes, handlers, items, transitions, and movement tasks.
-- Shortest walking-time calculation on an undirected venue graph.
+- Shortest approach and item-movement time on an undirected venue graph.
 - Stable task scheduling with explicit dependencies and implicit per-handler/per-item order.
 - Proof of item-source continuity and transition deadlines.
 - JSON, CSV, Markdown, and SVG outputs generated only for feasible plans.

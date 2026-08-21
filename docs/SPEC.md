@@ -78,9 +78,11 @@ undirected. `after` references tasks in the same transition.
 2. Tasks explicitly depend on `after`; tasks sharing a handler or item also depend on the previous
    such task in source order.
 3. A stable topological order schedules ready tasks in source order.
-4. Handler travel uses the shortest route time from their current location to the task source.
-5. Task start is the maximum of dependency completion, handler availability plus travel, and item
-   availability. Finish is start plus `work_seconds`.
+4. Handler approach uses the shortest route from their current location to the task source. Item
+   movement uses the shortest route from source to destination.
+5. Task start is the maximum of dependency completion, handler availability, and item availability.
+   Finish is start plus approach time, movement time, and `work_seconds`; the latter represents
+   handling at the endpoints rather than travel.
 6. The declared task source must equal the item's current location. A missing route, mismatch,
    cycle, or finish after `window_seconds` makes the plan infeasible.
 
