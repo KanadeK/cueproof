@@ -1,0 +1,34 @@
+version: 1
+show:
+  title: Missing route
+locations:
+  - id: a
+    name: A
+  - id: b
+    name: B
+  - id: c
+    name: C
+routes:
+  - from: a
+    to: b
+    seconds: 2
+handlers:
+  - id: crew
+    name: Crew
+    starts_at: a
+items:
+  - id: prop
+    name: Prop
+    starts_at: b
+transitions:
+  - id: shift
+    name: Shift
+    window_seconds: 10
+    tasks:
+      - id: move-prop
+        action: MOVE
+        item: prop
+        handler: crew
+        from: b
+        to: c
+        work_seconds: 1

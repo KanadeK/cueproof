@@ -1,0 +1,32 @@
+version: 1
+show:
+  title: Deadline overrun
+locations:
+  - id: a
+    name: A
+  - id: b
+    name: B
+routes:
+  - from: a
+    to: b
+    seconds: 2
+handlers:
+  - id: crew
+    name: Crew
+    starts_at: a
+items:
+  - id: prop
+    name: Prop
+    starts_at: b
+transitions:
+  - id: shift
+    name: Shift
+    window_seconds: 5
+    tasks:
+      - id: move-prop
+        action: MOVE
+        item: prop
+        handler: crew
+        from: b
+        to: a
+        work_seconds: 2

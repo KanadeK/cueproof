@@ -1,0 +1,141 @@
+version: 1
+show:
+  title: Moonlight Cafe
+locations:
+  - id: props_sl
+    name: Stage-left prop table
+  - id: wing_sl
+    name: Stage-left wing
+  - id: cafe_table
+    name: Cafe table
+  - id: wing_sr
+    name: Stage-right wing
+  - id: props_sr
+    name: Stage-right prop table
+  - id: dressing
+    name: Quick-change station
+routes:
+  - from: props_sl
+    to: wing_sl
+    seconds: 2
+  - from: wing_sl
+    to: cafe_table
+    seconds: 4
+  - from: cafe_table
+    to: wing_sr
+    seconds: 5
+  - from: wing_sr
+    to: props_sr
+    seconds: 2
+  - from: wing_sl
+    to: dressing
+    seconds: 3
+  - from: dressing
+    to: wing_sr
+    seconds: 6
+handlers:
+  - id: alex
+    name: Alex Rivera
+    starts_at: props_sl
+  - id: jules
+    name: Jules Chen
+    starts_at: props_sr
+items:
+  - id: letter
+    name: Sealed letter
+    starts_at: props_sl
+  - id: tray
+    name: Silver tray
+    starts_at: props_sr
+  - id: chair
+    name: Cafe chair
+    starts_at: wing_sl
+  - id: coat
+    name: Blue coat
+    starts_at: dressing
+transitions:
+  - id: preset
+    name: House preset
+    window_seconds: 30
+    tasks:
+      - id: set-letter
+        action: PRESET
+        item: letter
+        handler: alex
+        from: props_sl
+        to: cafe_table
+        work_seconds: 2
+      - id: set-tray
+        action: PRESET
+        item: tray
+        handler: jules
+        from: props_sr
+        to: cafe_table
+        work_seconds: 2
+      - id: set-chair
+        action: PRESET
+        item: chair
+        handler: alex
+        from: wing_sl
+        to: cafe_table
+        work_seconds: 3
+  - id: scene-one-shift
+    name: Scene one to scene two
+    window_seconds: 25
+    tasks:
+      - id: clear-letter
+        action: STRIKE
+        item: letter
+        handler: alex
+        from: cafe_table
+        to: wing_sl
+        work_seconds: 1
+      - id: clear-tray
+        action: STRIKE
+        item: tray
+        handler: jules
+        from: cafe_table
+        to: props_sr
+        work_seconds: 1
+      - id: set-coat
+        action: PRESET
+        item: coat
+        handler: alex
+        from: dressing
+        to: cafe_table
+        work_seconds: 2
+        after: [clear-letter]
+  - id: strike
+    name: Post-show strike
+    window_seconds: 30
+    tasks:
+      - id: restore-letter
+        action: RESTORE
+        item: letter
+        handler: jules
+        from: wing_sl
+        to: props_sl
+        work_seconds: 1
+      - id: restore-tray
+        action: RESTORE
+        item: tray
+        handler: alex
+        from: props_sr
+        to: props_sr
+        work_seconds: 1
+      - id: restore-chair
+        action: RESTORE
+        item: chair
+        handler: alex
+        from: cafe_table
+        to: wing_sl
+        work_seconds: 2
+        after: [restore-tray]
+      - id: restore-coat
+        action: RESTORE
+        item: coat
+        handler: jules
+        from: cafe_table
+        to: dressing
+        work_seconds: 2
+        after: [restore-letter]

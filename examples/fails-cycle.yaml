@@ -1,0 +1,47 @@
+version: 1
+show:
+  title: Dependency cycle
+locations:
+  - id: a
+    name: A
+  - id: b
+    name: B
+routes:
+  - from: a
+    to: b
+    seconds: 2
+handlers:
+  - id: crew-a
+    name: Crew A
+    starts_at: a
+  - id: crew-b
+    name: Crew B
+    starts_at: b
+items:
+  - id: prop-a
+    name: Prop A
+    starts_at: a
+  - id: prop-b
+    name: Prop B
+    starts_at: b
+transitions:
+  - id: shift
+    name: Shift
+    window_seconds: 10
+    tasks:
+      - id: move-a
+        action: MOVE
+        item: prop-a
+        handler: crew-a
+        from: a
+        to: b
+        work_seconds: 1
+        after: [move-b]
+      - id: move-b
+        action: MOVE
+        item: prop-b
+        handler: crew-b
+        from: b
+        to: a
+        work_seconds: 1
+        after: [move-a]
