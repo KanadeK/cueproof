@@ -1,11 +1,19 @@
+import tomllib
 from importlib.resources import files
 from pathlib import Path
 
 import pytest
 
+from cueproof import __version__
 from cueproof.cli import main
 
 EXAMPLES = Path(__file__).parents[1] / "examples"
+
+
+def test_package_version_matches_project_metadata() -> None:
+    pyproject = tomllib.loads((EXAMPLES.parent / "pyproject.toml").read_text(encoding="utf-8"))
+
+    assert __version__ == pyproject["project"]["version"]
 
 
 def test_usage_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:

@@ -68,8 +68,9 @@ transitions:
         after: []
 ```
 
-IDs are unique non-empty strings. Locations referenced by routes, starts, and tasks must exist.
-Route and duration values are non-negative numbers; transition windows are positive. Routes are
+IDs begin with an ASCII letter, contain only ASCII letters, numbers, underscores, or hyphens, and
+are unique in their collection. Locations referenced by routes, starts, and tasks must exist. Route
+and duration values are finite non-negative numbers; transition windows are positive. Routes are
 undirected. `after` references tasks in the same transition.
 
 ## Scheduling contract
@@ -137,7 +138,8 @@ framework patterns.
 
 ## Boundaries
 
-- Always: safe-load input, fail on invalid references, test new behavior, keep output deterministic.
+- Always: safe-load input, constrain generated-path IDs, fail on invalid references, test new
+  behavior, keep output deterministic.
 - Ask first: widening the physical model, adding a service/database/UI, publishing outside GitHub.
 - Never: infer moves from scripts, claim safety certification, swallow internal errors, add telemetry.
 

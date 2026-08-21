@@ -1,0 +1,11 @@
+transition,transition_name,window_seconds,task,action,handler,handler_name,item,item_name,from,from_name,to,to_name,start_seconds,approach_seconds,move_seconds,work_seconds,finish_seconds
+preset,House preset,30.0,set-letter,PRESET,alex,Alex Rivera,letter,Sealed letter,props_sl,Stage-left prop table,cafe_table,Cafe table,0.0,0.0,6.0,2.0,8.0
+preset,House preset,30.0,set-tray,PRESET,jules,Jules Chen,tray,Silver tray,props_sr,Stage-right prop table,cafe_table,Cafe table,0.0,0.0,7.0,2.0,9.0
+preset,House preset,30.0,set-chair,PRESET,alex,Alex Rivera,chair,Cafe chair,wing_sl,Stage-left wing,cafe_table,Cafe table,8.0,4.0,4.0,3.0,19.0
+scene-one-shift,Scene one to scene two,25.0,clear-letter,STRIKE,alex,Alex Rivera,letter,Sealed letter,cafe_table,Cafe table,wing_sl,Stage-left wing,0.0,0.0,4.0,1.0,5.0
+scene-one-shift,Scene one to scene two,25.0,clear-tray,STRIKE,jules,Jules Chen,tray,Silver tray,cafe_table,Cafe table,props_sr,Stage-right prop table,0.0,0.0,7.0,1.0,8.0
+scene-one-shift,Scene one to scene two,25.0,set-coat,PRESET,alex,Alex Rivera,coat,Blue coat,dressing,Quick-change station,cafe_table,Cafe table,5.0,3.0,7.0,2.0,17.0
+strike,Post-show strike,30.0,restore-letter,RESTORE,jules,Jules Chen,letter,Sealed letter,wing_sl,Stage-left wing,props_sl,Stage-left prop table,0.0,11.0,2.0,1.0,14.0
+strike,Post-show strike,30.0,restore-tray,RESTORE,alex,Alex Rivera,tray,Silver tray,props_sr,Stage-right prop table,props_sr,Stage-right prop table,0.0,7.0,0.0,1.0,8.0
+strike,Post-show strike,30.0,restore-chair,RESTORE,alex,Alex Rivera,chair,Cafe chair,cafe_table,Cafe table,wing_sl,Stage-left wing,8.0,7.0,4.0,2.0,21.0
+strike,Post-show strike,30.0,restore-coat,RESTORE,jules,Jules Chen,coat,Blue coat,cafe_table,Cafe table,dressing,Quick-change station,14.0,6.0,7.0,2.0,29.0

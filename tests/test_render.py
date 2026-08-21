@@ -1,5 +1,6 @@
 import csv
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -57,3 +58,15 @@ def test_write_artifacts_refuses_to_mix_with_an_existing_directory(tmp_path: Pat
 
     assert caught.value.code == "OUTPUT_EXISTS"
     assert "Choose a new output path" in caught.value.hint
+
+
+def test_master_csv_neutralizes_spreadsheet_formulas_from_authored_names(tmp_path: Path) -> None:
+    plan = load_plan(EXAMPLE)
+    plan = replace(plan, handlers=(replace(plan.handlers[0], name="=2+2"), *plan.handlers[1:]))
+    output = tmp_path / "compiled"
+
+    write_artifacts(plan, compile_show(plan), output)
+
+    with (output / "master-run-sheet.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows[0]["handler_name"] == "'=2+2"

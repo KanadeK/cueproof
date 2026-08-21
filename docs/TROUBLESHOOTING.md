@@ -9,7 +9,14 @@ Python 3.11+ virtual environment and install the project with `python -m pip ins
 
 Read the reported field path, fix the first boundary error, and rerun `cueproof check`. Common fixes
 are using spaces instead of tabs, making IDs unique, and defining a referenced location, item,
-handler, or task.
+handler, or task. Save the file as UTF-8. IDs must begin with an ASCII letter and then use only
+letters, numbers, `_`, or `-`.
+
+## Output already exists or writing fails (`exit 1`)
+
+CueProof never mixes output into an existing directory. Choose a new `--out` path. If an I/O error
+left a partial newly generated directory, inspect it, remove only that generated directory, fix the
+reported permission or disk problem, and compile again to a new path.
 
 ## `ITEM_SOURCE_MISMATCH` (`exit 2`)
 
@@ -33,6 +40,6 @@ window only if rehearsal confirms that time exists.
 
 ## CI fails but local checks pass
 
-Open the failing GitHub Actions step and run that exact command locally with Python 3.12. Do not
-disable the check. For packaging failures, remove local `build/` and `dist/`, rerun `uv build`, then
-install the newly built wheel into a fresh environment and run `cueproof demo`.
+Open the failing GitHub Actions step and run that exact command locally with its reported Python
+version. Do not disable the check. For packaging failures, build again, install the new wheel in an
+isolated environment as shown in `ACCEPTANCE.md`, and run `cueproof demo` to a new output path.

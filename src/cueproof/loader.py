@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import cast
@@ -31,10 +33,28 @@ def _string(value: object, path: str) -> str:
     return value
 
 
+def _identifier(value: object, path: str) -> str:
+    identifier = _string(value, path)
+    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", identifier) is None:
+        raise _invalid(
+            path,
+            "Expected a path-safe identifier beginning with an ASCII letter.",
+            "Use only ASCII letters, numbers, underscores, or hyphens after the first letter.",
+        )
+    return identifier
+
+
 def _number(value: object, path: str, *, positive: bool = False) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise _invalid(path, "Expected a number.", "Provide a numeric duration in seconds.")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as error:
+        raise _invalid(
+            path, "Expected a finite number.", "Replace the duration with finite seconds."
+        ) from error
+    if not math.isfinite(number):
+        raise _invalid(path, "Expected a finite number.", "Replace NaN or infinity with seconds.")
     if positive and number <= 0:
         raise _invalid(path, "Expected a positive number.", "Use a duration greater than zero.")
     if not positive and number < 0:
@@ -73,7 +93,17 @@ def _unique_id(identifier: str, seen: set[str], path: str) -> None:
 
 def load_plan(path: Path) -> ShowPlan:
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        source = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as error:
+        raise InputError(
+            "INVALID_ENCODING",
+            str(path),
+            "The plan is not valid UTF-8 text.",
+            "Save the YAML file as UTF-8, then run cueproof check again.",
+        ) from error
+
+    try:
+        raw = yaml.safe_load(source)
     except yaml.YAMLError as error:
         raise InputError(
             "INVALID_YAML",
@@ -102,7 +132,7 @@ def load_plan(path: Path) -> ShowPlan:
         path_prefix = f"locations[{index}]"
         value = _mapping(raw_location, path_prefix)
         _expect_keys(value, path_prefix, ("id", "name"))
-        identifier = _string(value["id"], f"{path_prefix}.id")
+        identifier = _identifier(value["id"], f"{path_prefix}.id")
         _unique_id(identifier, location_ids, f"{path_prefix}.id")
         locations.append(Location(identifier, _string(value["name"], f"{path_prefix}.name")))
 
@@ -113,8 +143,8 @@ def load_plan(path: Path) -> ShowPlan:
         _expect_keys(value, path_prefix, ("from", "to", "seconds"))
         routes.append(
             Route(
-                _string(value["from"], f"{path_prefix}.from"),
-                _string(value["to"], f"{path_prefix}.to"),
+                _identifier(value["from"], f"{path_prefix}.from"),
+                _identifier(value["to"], f"{path_prefix}.to"),
                 _number(value["seconds"], f"{path_prefix}.seconds"),
             )
         )
@@ -125,13 +155,13 @@ def load_plan(path: Path) -> ShowPlan:
         path_prefix = f"handlers[{index}]"
         value = _mapping(raw_handler, path_prefix)
         _expect_keys(value, path_prefix, ("id", "name", "starts_at"))
-        identifier = _string(value["id"], f"{path_prefix}.id")
+        identifier = _identifier(value["id"], f"{path_prefix}.id")
         _unique_id(identifier, handler_ids, f"{path_prefix}.id")
         handlers.append(
             Handler(
                 identifier,
                 _string(value["name"], f"{path_prefix}.name"),
-                _string(value["starts_at"], f"{path_prefix}.starts_at"),
+                _identifier(value["starts_at"], f"{path_prefix}.starts_at"),
             )
         )
 
@@ -141,13 +171,13 @@ def load_plan(path: Path) -> ShowPlan:
         path_prefix = f"items[{index}]"
         value = _mapping(raw_item, path_prefix)
         _expect_keys(value, path_prefix, ("id", "name", "starts_at"))
-        identifier = _string(value["id"], f"{path_prefix}.id")
+        identifier = _identifier(value["id"], f"{path_prefix}.id")
         _unique_id(identifier, item_ids, f"{path_prefix}.id")
         items.append(
             Item(
                 identifier,
                 _string(value["name"], f"{path_prefix}.name"),
-                _string(value["starts_at"], f"{path_prefix}.starts_at"),
+                _identifier(value["starts_at"], f"{path_prefix}.starts_at"),
             )
         )
 
@@ -159,7 +189,7 @@ def load_plan(path: Path) -> ShowPlan:
         transition_path = f"transitions[{transition_index}]"
         value = _mapping(raw_transition, transition_path)
         _expect_keys(value, transition_path, ("id", "name", "window_seconds", "tasks"))
-        identifier = _string(value["id"], f"{transition_path}.id")
+        identifier = _identifier(value["id"], f"{transition_path}.id")
         _unique_id(identifier, transition_ids, f"{transition_path}.id")
 
         tasks: list[Task] = []
@@ -175,10 +205,10 @@ def load_plan(path: Path) -> ShowPlan:
                 ("id", "action", "item", "handler", "from", "to", "work_seconds"),
                 ("after",),
             )
-            task_id = _string(task["id"], f"{task_path}.id")
+            task_id = _identifier(task["id"], f"{task_path}.id")
             _unique_id(task_id, task_ids, f"{task_path}.id")
             after = tuple(
-                _string(dependency, f"{task_path}.after[{dependency_index}]")
+                _identifier(dependency, f"{task_path}.after[{dependency_index}]")
                 for dependency_index, dependency in enumerate(
                     _sequence(task.get("after", []), f"{task_path}.after")
                 )
@@ -187,10 +217,10 @@ def load_plan(path: Path) -> ShowPlan:
                 Task(
                     task_id,
                     _string(task["action"], f"{task_path}.action"),
-                    _string(task["item"], f"{task_path}.item"),
-                    _string(task["handler"], f"{task_path}.handler"),
-                    _string(task["from"], f"{task_path}.from"),
-                    _string(task["to"], f"{task_path}.to"),
+                    _identifier(task["item"], f"{task_path}.item"),
+                    _identifier(task["handler"], f"{task_path}.handler"),
+                    _identifier(task["from"], f"{task_path}.from"),
+                    _identifier(task["to"], f"{task_path}.to"),
                     _number(task["work_seconds"], f"{task_path}.work_seconds"),
                     after,
                 )

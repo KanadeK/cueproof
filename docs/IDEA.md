@@ -24,10 +24,9 @@ retyping the master sheet.
 
 - [x] Existing open-source theatre products emphasize inventory, scripts, cueing, and clocks rather
   than timed physical-state proof. See `RESEARCH.md`.
-- [ ] A compact YAML model is understandable enough for a technically comfortable production team.
-  Validate with the complete example and schema guide.
-- [ ] Sequential tasks per handler plus explicit `after` dependencies capture a useful first class
-  of shifts. Validate with feasible and intentionally impossible fixtures.
+- [x] A compact YAML model is documented by a complete example and field-by-field schema guide.
+- [x] Sequential tasks per handler plus explicit `after` dependencies are exercised by a feasible
+  multi-transition show and four intentionally impossible fixtures.
 
 ## MVP scope
 

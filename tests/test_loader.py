@@ -119,3 +119,45 @@ def test_load_plan_rejects_after_reference_outside_its_transition(tmp_path: Path
 
     assert caught.value.path == "transitions[0].tasks[0].after[0]"
     assert "missing-task" in caught.value.message
+
+
+def test_load_plan_rejects_ids_that_could_escape_generated_paths(tmp_path: Path) -> None:
+    content = VALID_PLAN.replace("id: sam", "id: ../../outside")
+
+    with pytest.raises(InputError) as caught:
+        load_plan(write_plan(tmp_path, content))
+
+    assert caught.value.path == "handlers[0].id"
+    assert "letters, numbers, underscores, or hyphens" in caught.value.hint
+
+
+@pytest.mark.parametrize("duration", (".nan", ".inf", "-.inf"))
+def test_load_plan_rejects_non_finite_durations(tmp_path: Path, duration: str) -> None:
+    content = VALID_PLAN.replace("seconds: 5", f"seconds: {duration}")
+
+    with pytest.raises(InputError) as caught:
+        load_plan(write_plan(tmp_path, content))
+
+    assert caught.value.path == "routes[0].seconds"
+    assert "finite" in caught.value.message
+
+
+def test_load_plan_rejects_a_duration_too_large_for_the_scheduler(tmp_path: Path) -> None:
+    content = VALID_PLAN.replace("seconds: 5", f"seconds: 1{'0' * 400}")
+
+    with pytest.raises(InputError) as caught:
+        load_plan(write_plan(tmp_path, content))
+
+    assert caught.value.path == "routes[0].seconds"
+    assert "finite" in caught.value.message
+
+
+def test_load_plan_rejects_non_utf8_input_with_a_repair_hint(tmp_path: Path) -> None:
+    path = tmp_path / "show.yaml"
+    path.write_bytes(b"version: \xff")
+
+    with pytest.raises(InputError) as caught:
+        load_plan(path)
+
+    assert caught.value.code == "INVALID_ENCODING"
+    assert "UTF-8" in caught.value.hint

@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          python-version: "3.12"
+      - run: uv sync --locked --all-groups
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run pytest
+      - name: Verify tag matches package version
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(uv run python -c 'from cueproof import __version__; print(__version__)')"
+      - run: uv build
+      - name: Smoke test built wheel
+        run: uv run --isolated --no-project --with dist/*.whl cueproof demo --out build/wheel-demo
+      - name: Publish GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "CueProof $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

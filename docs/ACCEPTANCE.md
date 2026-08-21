@@ -9,12 +9,14 @@ uv run ruff format --check .
 uv run mypy src
 uv run pytest
 uv run cueproof check examples/feasible-show.yaml
-uv run cueproof compile examples/feasible-show.yaml --out build/acceptance
+$acceptanceOut = Join-Path build "acceptance-$PID"
+uv run cueproof compile examples/feasible-show.yaml --out $acceptanceOut
 uv build
+uv run --isolated --no-project --with .\dist\cueproof-0.1.0-py3-none-any.whl cueproof demo --out (Join-Path build "wheel-demo-$PID")
 ```
 
-Then install the wheel into a clean temporary environment and run `cueproof demo`. The release
-workflow performs the same package smoke check before publishing assets.
+The final command installs only the wheel into an isolated uv environment and runs its bundled
+demo. The release workflow performs the same package smoke check before publishing assets.
 
 Expected failure checks:
 
@@ -26,3 +28,6 @@ uv run cueproof check examples/fails-deadline.yaml
 ```
 
 Each command must exit `2`, print its documented diagnostic code, and include a repair hint.
+
+In PowerShell, inspect `$LASTEXITCODE` immediately after each command. A value other than `2` fails
+the gate. Setup, parsing, and filesystem failures must exit `1`; feasible commands must exit `0`.

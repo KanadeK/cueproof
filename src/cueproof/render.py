@@ -119,18 +119,18 @@ def _master_csv(plan: ShowPlan, proof: Proof) -> str:
             writer.writerow(
                 {
                     "transition": transition.id,
-                    "transition_name": transition_names[transition.id],
+                    "transition_name": _csv_text(transition_names[transition.id]),
                     "window_seconds": _seconds(transition.window_seconds),
                     "task": task.task_id,
-                    "action": task.action,
+                    "action": _csv_text(task.action),
                     "handler": task.handler_id,
-                    "handler_name": handler_names[task.handler_id],
+                    "handler_name": _csv_text(handler_names[task.handler_id]),
                     "item": task.item_id,
-                    "item_name": item_names[task.item_id],
+                    "item_name": _csv_text(item_names[task.item_id]),
                     "from": task.source,
-                    "from_name": location_names[task.source],
+                    "from_name": _csv_text(location_names[task.source]),
                     "to": task.destination,
-                    "to_name": location_names[task.destination],
+                    "to_name": _csv_text(location_names[task.destination]),
                     "start_seconds": _seconds(task.start_seconds),
                     "approach_seconds": _seconds(task.approach_seconds),
                     "move_seconds": _seconds(task.move_seconds),
@@ -262,3 +262,7 @@ def _timeline_svg(plan: ShowPlan, proof: Proof) -> str:
 
 def _seconds(value: float) -> str:
     return f"{value:.1f}"
+
+
+def _csv_text(value: str) -> str:
+    return f"'{value}" if value.lstrip().startswith(("=", "+", "-", "@")) else value

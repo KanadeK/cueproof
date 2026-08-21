@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "show": "Moonlight Cafe",
+  "feasible": true,
+  "task_count": 10,
+  "transitions": [
+    {
+      "id": "preset",
+      "name": "House preset",
+      "window_seconds": 30.0,
+      "finish_seconds": 19.0,
+      "tasks": [
+        {
+          "id": "set-letter",
+          "action": "PRESET",
+          "handler": {
+            "id": "alex",
+            "name": "Alex Rivera"
+          },
+          "item": {
+            "id": "letter",
+            "name": "Sealed letter"
+          },
+          "from": {
+            "id": "props_sl",
+            "name": "Stage-left prop table"
+          },
+          "to": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "start_seconds": 0,
+          "approach_seconds": 0,
+          "move_seconds": 6.0,
+          "work_seconds": 2.0,
+          "finish_seconds": 8.0
+        },
+        {
+          "id": "set-tray",
+          "action": "PRESET",
+          "handler": {
+            "id": "jules",
+            "name": "Jules Chen"
+          },
+          "item": {
+            "id": "tray",
+            "name": "Silver tray"
+          },
+          "from": {
+            "id": "props_sr",
+            "name": "Stage-right prop table"
+          },
+          "to": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "start_seconds": 0,
+          "approach_seconds": 0,
+          "move_seconds": 7.0,
+          "work_seconds": 2.0,
+          "finish_seconds": 9.0
+        },
+        {
+          "id": "set-chair",
+          "action": "PRESET",
+          "handler": {
+            "id": "alex",
+            "name": "Alex Rivera"
+          },
+          "item": {
+            "id": "chair",
+            "name": "Cafe chair"
+          },
+          "from": {
+            "id": "wing_sl",
+            "name": "Stage-left wing"
+          },
+          "to": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "start_seconds": 8.0,
+          "approach_seconds": 4.0,
+          "move_seconds": 4.0,
+          "work_seconds": 3.0,
+          "finish_seconds": 19.0
+        }
+      ]
+    },
+    {
+      "id": "scene-one-shift",
+      "name": "Scene one to scene two",
+      "window_seconds": 25.0,
+      "finish_seconds": 17.0,
+      "tasks": [
+        {
+          "id": "clear-letter",
+          "action": "STRIKE",
+          "handler": {
+            "id": "alex",
+            "name": "Alex Rivera"
+          },
+          "item": {
+            "id": "letter",
+            "name": "Sealed letter"
+          },
+          "from": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "to": {
+            "id": "wing_sl",
+            "name": "Stage-left wing"
+          },
+          "start_seconds": 0,
+          "approach_seconds": 0,
+          "move_seconds": 4.0,
+          "work_seconds": 1.0,
+          "finish_seconds": 5.0
+        },
+        {
+          "id": "clear-tray",
+          "action": "STRIKE",
+          "handler": {
+            "id": "jules",
+            "name": "Jules Chen"
+          },
+          "item": {
+            "id": "tray",
+            "name": "Silver tray"
+          },
+          "from": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "to": {
+            "id": "props_sr",
+            "name": "Stage-right prop table"
+          },
+          "start_seconds": 0,
+          "approach_seconds": 0,
+          "move_seconds": 7.0,
+          "work_seconds": 1.0,
+          "finish_seconds": 8.0
+        },
+        {
+          "id": "set-coat",
+          "action": "PRESET",
+          "handler": {
+            "id": "alex",
+            "name": "Alex Rivera"
+          },
+          "item": {
+            "id": "coat",
+            "name": "Blue coat"
+          },
+          "from": {
+            "id": "dressing",
+            "name": "Quick-change station"
+          },
+          "to": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "start_seconds": 5.0,
+          "approach_seconds": 3.0,
+          "move_seconds": 7.0,
+          "work_seconds": 2.0,
+          "finish_seconds": 17.0
+        }
+      ]
+    },
+    {
+      "id": "strike",
+      "name": "Post-show strike",
+      "window_seconds": 30.0,
+      "finish_seconds": 29.0,
+      "tasks": [
+        {
+          "id": "restore-letter",
+          "action": "RESTORE",
+          "handler": {
+            "id": "jules",
+            "name": "Jules Chen"
+          },
+          "item": {
+            "id": "letter",
+            "name": "Sealed letter"
+          },
+          "from": {
+            "id": "wing_sl",
+            "name": "Stage-left wing"
+          },
+          "to": {
+            "id": "props_sl",
+            "name": "Stage-left prop table"
+          },
+          "start_seconds": 0,
+          "approach_seconds": 11.0,
+          "move_seconds": 2.0,
+          "work_seconds": 1.0,
+          "finish_seconds": 14.0
+        },
+        {
+          "id": "restore-tray",
+          "action": "RESTORE",
+          "handler": {
+            "id": "alex",
+            "name": "Alex Rivera"
+          },
+          "item": {
+            "id": "tray",
+            "name": "Silver tray"
+          },
+          "from": {
+            "id": "props_sr",
+            "name": "Stage-right prop table"
+          },
+          "to": {
+            "id": "props_sr",
+            "name": "Stage-right prop table"
+          },
+          "start_seconds": 0,
+          "approach_seconds": 7.0,
+          "move_seconds": 0,
+          "work_seconds": 1.0,
+          "finish_seconds": 8.0
+        },
+        {
+          "id": "restore-chair",
+          "action": "RESTORE",
+          "handler": {
+            "id": "alex",
+            "name": "Alex Rivera"
+          },
+          "item": {
+            "id": "chair",
+            "name": "Cafe chair"
+          },
+          "from": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "to": {
+            "id": "wing_sl",
+            "name": "Stage-left wing"
+          },
+          "start_seconds": 8.0,
+          "approach_seconds": 7.0,
+          "move_seconds": 4.0,
+          "work_seconds": 2.0,
+          "finish_seconds": 21.0
+        },
+        {
+          "id": "restore-coat",
+          "action": "RESTORE",
+          "handler": {
+            "id": "jules",
+            "name": "Jules Chen"
+          },
+          "item": {
+            "id": "coat",
+            "name": "Blue coat"
+          },
+          "from": {
+            "id": "cafe_table",
+            "name": "Cafe table"
+          },
+          "to": {
+            "id": "dressing",
+            "name": "Quick-change station"
+          },
+          "start_seconds": 14.0,
+          "approach_seconds": 6.0,
+          "move_seconds": 7.0,
+          "work_seconds": 2.0,
+          "finish_seconds": 29.0
+        }
+      ]
+    }
+  ],
+  "final_locations": {
+    "items": {
+      "letter": "props_sl",
+      "tray": "props_sr",
+      "chair": "wing_sl",
+      "coat": "dressing"
+    },
+    "handlers": {
+      "alex": "wing_sl",
+      "jules": "dressing"
+    }
+  }
+}
