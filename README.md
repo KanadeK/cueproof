@@ -3,7 +3,7 @@
 [![CI](https://github.com/KanadeK/cueproof/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/cueproof/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/cueproof)](https://github.com/KanadeK/cueproof/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Catch impossible backstage moves before tech rehearsal does.**
 
@@ -137,4 +137,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports belong in a private
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0](LICENSE)
